@@ -1,0 +1,29 @@
+@use 'styles/tokens';
+
+@font-face {
+  font-family: 'Comfortaa';
+  src: url('/fonts/comfortaa/Comfortaa-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Comfortaa';
+  src: url('/fonts/comfortaa/Comfortaa-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-background);
+}

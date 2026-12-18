@@ -1,0 +1,23 @@
+// Tokens de design. Cores herdadas do protótipo anterior (azul do CMS e amarelo de destaque do app).
+:root {
+  --font-family: 'Comfortaa', system-ui, sans-serif;
+
+  --color-primary: #3172f6;
+  --color-on-primary: #fff;
+  --color-accent: #ffc23f;
+  --color-background: #f7f7f7;
+  --color-surface: #fff;
+  --color-border: #e9ecef;
+  --color-text: #1b1f24;
+  --color-text-muted: #5b6470;
+  --color-success: #2e9e5b;
+  --color-danger: #ce352d;
+
+  --radius: 12px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 2rem;
+}
