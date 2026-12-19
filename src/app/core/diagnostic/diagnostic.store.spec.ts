@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { Diagnostic, Profile } from './diagnostic.models';
 import { diagnostic, profile, questionnaire } from './diagnostic.testing';
+import { AuthService } from '../auth/auth.service';
 import { DiagnosticStore } from './diagnostic.store';
 
 describe('DiagnosticStore', () => {
@@ -129,5 +130,24 @@ describe('DiagnosticStore', () => {
     expect(await starting).toBe(true);
     expect(store.stage()).toBe('in-progress');
     expect(store.profile()).toEqual(profile);
+  });
+
+  it('forgets everything when the person logs out', async () => {
+    const auth = TestBed.inject(AuthService);
+    const login = auth.login({ email: 'ana@example.com', password: 'senha123' }).subscribe();
+    api.expectOne('/api/auth/login').flush({
+      accessToken: 't',
+      expiresAt: '2026-12-19T12:15:00Z',
+      user: { id: 'u1', name: 'Ana', email: 'ana@example.com', pendingTermsVersion: null },
+    });
+    login.unsubscribe();
+    TestBed.tick();
+    await load(null, profile);
+
+    auth.clear();
+    TestBed.tick();
+
+    expect(store.profile()).toBeNull();
+    expect(store.loaded()).toBe(false);
   });
 });

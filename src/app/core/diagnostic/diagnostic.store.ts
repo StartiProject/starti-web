@@ -1,7 +1,15 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { computed, inject } from '@angular/core';
-import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
+import { computed, effect, inject, untracked } from '@angular/core';
+import {
+  patchState,
+  signalStore,
+  withComputed,
+  withHooks,
+  withMethods,
+  withState,
+} from '@ngrx/signals';
 import { firstValueFrom } from 'rxjs';
+import { AuthService } from '../auth/auth.service';
 import { readProblem } from '../http/problem';
 import { DiagnosticApi } from './diagnostic.api';
 import { Answers, Diagnostic, Profile, Questionnaire } from './diagnostic.models';
@@ -107,10 +115,22 @@ export const DiagnosticStore = signalStore(
         patchState(store, { conflict: false });
       },
 
-      /** Ao sair da conta: o próximo usuário não pode ver o estado deste. */
       reset(): void {
         patchState(store, initialState);
       },
     };
+  }),
+  withHooks({
+    /** Ao sair ou trocar de conta, esquece tudo: a próxima pessoa não pode ver o diagnóstico desta. */
+    onInit(store, auth = inject(AuthService)) {
+      let last: string | null | undefined;
+      effect(() => {
+        const userId = auth.currentUser()?.id ?? null;
+        untracked(() => {
+          if (last !== undefined && userId !== last) store.reset();
+          last = userId;
+        });
+      });
+    },
   }),
 );

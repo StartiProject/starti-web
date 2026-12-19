@@ -32,6 +32,12 @@ export const routes: Routes = [
     title: 'Diagnóstico · StartTI',
   },
   {
+    path: 'perfil',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/profile/profile').then((m) => m.ProfilePage),
+    title: 'Seu perfil · StartTI',
+  },
+  {
     path: 'termos',
     loadComponent: () => import('./pages/terms/terms').then((m) => m.Terms),
     title: 'Termos · StartTI',

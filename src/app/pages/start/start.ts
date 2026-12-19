@@ -1,22 +1,27 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
+import { DiagnosticStore } from '../../core/diagnostic/diagnostic.store';
 
+/** Área logada. O próximo passo muda com o diagnóstico: começar, continuar ou ver o perfil. */
 @Component({
   selector: 'app-start',
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, RouterLink],
   template: `
     <section class="start">
       <h1>Olá, {{ auth.firstName() }}!</h1>
-      <p class="lead">
-        O primeiro passo é o diagnóstico: algumas perguntas para entender o seu perfil e indicar as
-        trilhas que combinam com você.
-      </p>
+      <p class="lead">{{ next().lead }}</p>
 
       <div class="next-step">
         <h2>Próximo passo</h2>
-        <button mat-flat-button type="button" disabled>Fazer meu diagnóstico</button>
-        <p class="soon">Em breve: o diagnóstico chega na próxima versão.</p>
+        @if (store.loaded()) {
+          <a mat-flat-button [routerLink]="next().link">{{ next().action }}</a>
+        } @else if (store.error(); as message) {
+          <p class="error" role="alert">{{ message }}</p>
+        } @else {
+          <p class="muted">Carregando…</p>
+        }
       </div>
     </section>
   `,
@@ -41,13 +46,43 @@ import { AuthService } from '../../core/auth/auth.service';
         font-size: 1.125rem;
       }
     }
-    .soon {
-      margin: var(--space-3) 0 0;
-      font-size: 0.875rem;
+    .muted {
       color: var(--color-text-muted);
+    }
+    .error {
+      color: var(--color-danger);
     }
   `,
 })
 export class Start {
   protected readonly auth = inject(AuthService);
+  protected readonly store = inject(DiagnosticStore);
+
+  protected readonly next = computed(() => {
+    switch (this.store.stage()) {
+      case 'in-progress':
+        return {
+          lead: 'Você começou o diagnóstico. Continue de onde parou: as respostas estão salvas.',
+          action: 'Continuar o diagnóstico',
+          link: '/diagnostico',
+        };
+      case 'completed':
+        return {
+          lead: 'Seu diagnóstico está pronto. Veja o perfil e as dimensões em que você se destaca.',
+          action: 'Ver meu perfil',
+          link: '/perfil',
+        };
+      default:
+        return {
+          lead: 'O primeiro passo é o diagnóstico: algumas perguntas para entender o seu perfil e indicar as trilhas que combinam com você.',
+          action: 'Fazer meu diagnóstico',
+          link: '/diagnostico',
+        };
+    }
+  });
+
+  constructor() {
+    // Sempre recarrega: o estado pode ter mudado em outra aba ou outro aparelho.
+    void this.store.load();
+  }
 }
