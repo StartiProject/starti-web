@@ -24,6 +24,8 @@ html {
       on-primary: var(--color-on-primary),
       error: var(--color-danger),
       surface: var(--color-surface),
+      on-surface: var(--color-text),
+      on-surface-variant: var(--color-text-muted),
       corner-full: var(--radius),
     )
   );
