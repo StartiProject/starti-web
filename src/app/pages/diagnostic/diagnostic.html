@@ -44,6 +44,9 @@
         [selectedIndex]="startIndex()"
         labelPosition="bottom"
       >
+        <!-- Ícones próprios: o app não carrega a fonte Material Icons, e o padrão mostraria o texto "create". -->
+        <ng-template matStepperIcon="edit"><span aria-hidden="true">✓</span></ng-template>
+        <ng-template matStepperIcon="done"><span aria-hidden="true">✓</span></ng-template>
         @for (block of questionnaire.blocks; track block.id; let i = $index, last = $last) {
           <mat-step [stepControl]="forms()[i]" [label]="block.title">
             <form [formGroup]="forms()[i]" (ngSubmit)="next(i, block)" novalidate>
@@ -63,7 +66,6 @@
                           [value]="value"
                           [attr.data-value]="value"
                           [aria-label]="scaleLabel(value)"
-                          labelPosition="before"
                           >{{ value }}</mat-radio-button
                         >
                       }

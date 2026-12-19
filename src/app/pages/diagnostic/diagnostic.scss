@@ -40,14 +40,19 @@ h1 {
     border-color: var(--color-danger);
   }
 
+  // float tira a legenda de cima da borda e a coloca dentro do cartão.
   legend {
-    padding: 0 var(--space-1);
+    float: left;
+    width: 100%;
+    margin-bottom: var(--space-2);
+    padding: 0;
     font-weight: 700;
     line-height: 1.4;
   }
 }
 
 .scale {
+  clear: both;
   display: flex;
   justify-content: space-between;
   margin-top: var(--space-2);
@@ -56,11 +61,17 @@ h1 {
 .scale-ends {
   display: flex;
   justify-content: space-between;
+  gap: var(--space-4);
   font-size: 0.75rem;
+
+  span:last-child {
+    text-align: right;
+  }
   color: var(--color-text-muted);
 }
 
 .choice {
+  clear: both;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
