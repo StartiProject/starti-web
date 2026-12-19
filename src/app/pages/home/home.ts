@@ -1,10 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
 import { SystemInfoService } from '../../core/system/system-info.service';
 
 type ApiStatus = 'loading' | 'online' | 'offline';
 
 @Component({
   selector: 'app-home',
+  imports: [RouterLink, MatButtonModule],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

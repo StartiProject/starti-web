@@ -1,0 +1,30 @@
+// Tema do Angular Material (M3) a partir dos tokens do StartTI.
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$blue-palette,
+        tertiary: mat.$yellow-palette,
+      ),
+      typography: (
+        plain-family: var(--font-family),
+        brand-family: var(--font-family),
+      ),
+      density: 0,
+    )
+  );
+
+  // Os tokens do produto mandam: o primário do Material passa a ser exatamente o azul da marca.
+  @include mat.theme-overrides(
+    (
+      primary: var(--color-primary),
+      on-primary: var(--color-on-primary),
+      error: var(--color-danger),
+      surface: var(--color-surface),
+      corner-full: var(--radius),
+    )
+  );
+}
