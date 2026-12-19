@@ -62,7 +62,7 @@ describe('Login', () => {
     api.expectOne('/api/auth/login').flush({
       accessToken: 't',
       expiresAt: '2026-12-19T12:15:00Z',
-      user: { id: '1', name: 'Ana', email: 'ana@example.com' },
+      user: { id: '1', name: 'Ana', email: 'ana@example.com', pendingTermsVersion: null },
     });
 
     expect(navigate).toHaveBeenCalledWith('/inicio?aba=plano');

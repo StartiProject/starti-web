@@ -10,7 +10,7 @@ import { AuthService } from './auth.service';
 const session = (token: string): AuthResponse => ({
   accessToken: token,
   expiresAt: '2026-12-19T12:15:00Z',
-  user: { id: '1', name: 'Ana Souza', email: 'ana@example.com' },
+  user: { id: '1', name: 'Ana Souza', email: 'ana@example.com', pendingTermsVersion: null },
 });
 
 describe('authInterceptor', () => {

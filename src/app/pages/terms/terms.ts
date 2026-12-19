@@ -30,6 +30,11 @@ import { TERMS_VERSION } from '../../core/auth/auth.models';
           <strong>Registros de acesso</strong> (data do cadastro, logins, aceite destes termos),
           para a segurança da conta.
         </li>
+        <li>
+          <strong>Respostas do diagnóstico</strong> (o seu momento, o tempo que tem para estudar e
+          as suas afinidades) e o <strong>perfil</strong> calculado a partir delas, para indicar
+          trilhas e montar o seu plano.
+        </li>
       </ul>
       <p>Não pedimos data de nascimento, documento nem telefone.</p>
 
@@ -48,6 +53,13 @@ import { TERMS_VERSION } from '../../core/auth/auth.models';
 
       <h2>Mudanças</h2>
       <p>Se estes termos mudarem, a versão muda e pediremos um novo aceite.</p>
+      <ul>
+        <li>
+          <strong>2027-01:</strong> passamos a guardar as respostas do diagnóstico e o perfil
+          calculado a partir delas.
+        </li>
+        <li><strong>2026-12:</strong> primeira versão.</li>
+      </ul>
     </article>
   `,
   styles: `

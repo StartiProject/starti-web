@@ -3,6 +3,8 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  /** Versão dos termos que a pessoa ainda precisa aceitar; `null` quando está em dia. */
+  pendingTermsVersion: string | null;
 }
 
 export interface AuthResponse {
@@ -25,4 +27,4 @@ export interface LoginRequest {
 }
 
 /** Versão dos termos exibida em /termos. Precisa ser igual a `Terms:CurrentVersion` da API. */
-export const TERMS_VERSION = '2026-12';
+export const TERMS_VERSION = '2027-01';
