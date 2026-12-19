@@ -37,7 +37,7 @@ describe('auth guards', () => {
       req.flush({
         accessToken: 't',
         expiresAt: '2026-12-19T12:15:00Z',
-        user: { id: '1', name: 'Ana', email: 'ana@example.com' },
+        user: { id: '1', name: 'Ana', email: 'ana@example.com', pendingTermsVersion: null },
       });
     } else {
       req.flush(null, { status: 401, statusText: 'Unauthorized' });

@@ -71,6 +71,16 @@ export class AuthService {
     return this.refreshInFlight;
   }
 
+  /** Aceita a versão atual dos termos (US-13). A API devolve o usuário já sem pendência. */
+  acceptTerms(termsVersion: string): Observable<User> {
+    return this.http.post<User>('/api/me/consents', { termsVersion }).pipe(
+      map((user) => {
+        this.session.update((s) => (s ? { ...s, user } : s));
+        return user;
+      }),
+    );
+  }
+
   clear(): void {
     this.session.set(null);
   }

@@ -65,7 +65,7 @@ describe('Register', () => {
   });
 
   it('links to the full terms', () => {
-    expect(el.querySelector('a[href="/termos"]')?.textContent).toContain('versão 2026-12');
+    expect(el.querySelector('a[href="/termos"]')?.textContent).toContain('versão 2027-01');
   });
 
   it('sends the current terms version and goes to /inicio', async () => {
@@ -79,12 +79,12 @@ describe('Register', () => {
       email: 'ana@example.com',
       password: 'senha123',
       isAdult: true,
-      acceptedTermsVersion: '2026-12',
+      acceptedTermsVersion: '2027-01',
     });
     req.flush({
       accessToken: 't',
       expiresAt: '2026-12-19T12:15:00Z',
-      user: { id: '1', name: 'Ana Souza', email: 'ana@example.com' },
+      user: { id: '1', name: 'Ana Souza', email: 'ana@example.com', pendingTermsVersion: null },
     });
 
     expect(navigate).toHaveBeenCalledWith('/inicio');
