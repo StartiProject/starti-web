@@ -48,7 +48,12 @@ export class Login {
 
     this.submitting.set(true);
     this.auth.login(this.form.getRawValue()).subscribe({
-      next: () => void this.router.navigateByUrl(safeReturnUrl(this.voltar())),
+      // A tela pode ser reaproveitada: o curatorGuard devolve uma conta comum para /entrar com outro motivo.
+      next: () =>
+        void this.router.navigateByUrl(safeReturnUrl(this.voltar())).finally(() => {
+          this.submitting.set(false);
+          this.form.controls.password.reset();
+        }),
       error: (error: unknown) => {
         this.submitting.set(false);
         // A API responde sempre a mesma mensagem genérica, sem dizer se o e-mail existe (H3).

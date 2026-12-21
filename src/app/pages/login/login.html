@@ -3,7 +3,7 @@
   <p class="subtitle">Área da curadoria do StartTI.</p>
 
   @if (notice(); as message) {
-    <p class="form-error" role="alert">{{ message }}</p>
+    <p class="form-error notice" role="alert">{{ message }}</p>
   }
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>

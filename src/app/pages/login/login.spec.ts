@@ -81,4 +81,23 @@ describe('Login', () => {
     await fixture.whenStable();
     expect(el.textContent).not.toContain('Criar conta');
   });
+
+  it('is ready again when the guard sends the person back here', async () => {
+    vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(false);
+
+    await submit('ana@example.com', 'senha123');
+    api.expectOne('/api/auth/login').flush({
+      accessToken: 't',
+      expiresAt: '2026-12-19T12:15:00Z',
+      user: { id: '1', name: 'Ana', email: 'ana@example.com', role: 'member' },
+    });
+    // A navegação termina numa promessa; espera ela e a próxima detecção de mudanças.
+    await new Promise((resolve) => setTimeout(resolve));
+    await fixture.whenStable();
+
+    const button = el.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    expect(button.disabled).toBe(false);
+    expect(button.textContent).toContain('Entrar');
+    expect(el.querySelector<HTMLInputElement>('input[formcontrolname=password]')!.value).toBe('');
+  });
 });
