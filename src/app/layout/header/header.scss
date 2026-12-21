@@ -33,3 +33,10 @@
   margin-right: var(--space-2);
   font-weight: 700;
 }
+
+.brand small {
+  margin-left: var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}

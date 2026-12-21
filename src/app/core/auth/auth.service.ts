@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, catchError, finalize, map, of, shareReplay } from 'rxjs';
-import { AuthResponse, LoginRequest, RegisterRequest, User } from './auth.models';
+import { AuthResponse, LoginRequest, User } from './auth.models';
 
 interface Session {
   accessToken: string;
@@ -9,7 +9,7 @@ interface Session {
 }
 
 /**
- * Sessão do usuário. O token de acesso fica só em memória (nunca em localStorage); o token de renovação
+ * Sessão da curadoria. O token de acesso fica só em memória (nunca em localStorage); o token de renovação
  * vive no cookie HttpOnly que a API grava, e o JavaScript não consegue ler. Ao recarregar a página,
  * `restore()` usa esse cookie para recuperar a sessão (ADR 0005).
  */
@@ -22,6 +22,7 @@ export class AuthService {
 
   readonly currentUser = computed(() => this.session()?.user ?? null);
   readonly isAuthenticated = computed(() => this.session() !== null);
+  readonly isCurator = computed(() => this.currentUser()?.role === 'curator');
   readonly firstName = computed(() => this.currentUser()?.name.split(' ')[0] ?? '');
 
   accessToken(): string | null {
@@ -34,10 +35,6 @@ export class AuthService {
       this.refresh().subscribe({ complete: () => resolve() });
     });
     return this.restored;
-  }
-
-  register(body: RegisterRequest): Observable<User> {
-    return this.http.post<AuthResponse>('/api/auth/register', body).pipe(map((r) => this.start(r)));
   }
 
   login(body: LoginRequest): Observable<User> {
@@ -71,16 +68,6 @@ export class AuthService {
     return this.refreshInFlight;
   }
 
-  /** Aceita a versão atual dos termos (US-13). A API devolve o usuário já sem pendência. */
-  acceptTerms(termsVersion: string): Observable<User> {
-    return this.http.post<User>('/api/me/consents', { termsVersion }).pipe(
-      map((user) => {
-        this.session.update((s) => (s ? { ...s, user } : s));
-        return user;
-      }),
-    );
-  }
-
   clear(): void {
     this.session.set(null);
   }
@@ -92,7 +79,7 @@ export class AuthService {
 }
 
 /** Aceita só caminhos internos em `voltar`, para o link de login não virar um redirecionamento aberto. */
-export function safeReturnUrl(value: string | null | undefined, fallback = '/inicio'): string {
+export function safeReturnUrl(value: string | null | undefined, fallback = '/fila'): string {
   if (!value || !value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\'))
     return fallback;
   return value;

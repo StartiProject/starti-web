@@ -55,16 +55,49 @@ describe('Login', () => {
   });
 
   it('goes back to the page in `voltar` after logging in', async () => {
-    fixture.componentRef.setInput('voltar', '/inicio?aba=plano');
+    fixture.componentRef.setInput('voltar', '/fila?pagina=2');
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
 
     await submit('ana@example.com', 'senha123');
     api.expectOne('/api/auth/login').flush({
       accessToken: 't',
       expiresAt: '2026-12-19T12:15:00Z',
-      user: { id: '1', name: 'Ana', email: 'ana@example.com', pendingTermsVersion: null },
+      user: { id: '1', name: 'Ana', email: 'ana@example.com', role: 'curator' },
     });
 
-    expect(navigate).toHaveBeenCalledWith('/inicio?aba=plano');
+    expect(navigate).toHaveBeenCalledWith('/fila?pagina=2');
+  });
+
+  it('explains why a common account was sent back', async () => {
+    fixture.componentRef.setInput('motivo', 'sem-acesso');
+    await fixture.whenStable();
+
+    expect(el.querySelector('[role=alert]')?.textContent).toContain(
+      'Esta conta não tem acesso à curadoria.',
+    );
+  });
+
+  it('does not offer account creation in the CMS', async () => {
+    await fixture.whenStable();
+    expect(el.textContent).not.toContain('Criar conta');
+  });
+
+  it('is ready again when the guard sends the person back here', async () => {
+    vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(false);
+
+    await submit('ana@example.com', 'senha123');
+    api.expectOne('/api/auth/login').flush({
+      accessToken: 't',
+      expiresAt: '2026-12-19T12:15:00Z',
+      user: { id: '1', name: 'Ana', email: 'ana@example.com', role: 'member' },
+    });
+    // A navegação termina numa promessa; espera ela e a próxima detecção de mudanças.
+    await new Promise((resolve) => setTimeout(resolve));
+    await fixture.whenStable();
+
+    const button = el.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    expect(button.disabled).toBe(false);
+    expect(button.textContent).toContain('Entrar');
+    expect(el.querySelector<HTMLInputElement>('input[formcontrolname=password]')!.value).toBe('');
   });
 });

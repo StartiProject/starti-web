@@ -14,10 +14,12 @@ describe('Header', () => {
     });
   });
 
-  it('offers Entrar to visitors', async () => {
+  it('shows only the brand to visitors', async () => {
     const fixture = TestBed.createComponent(Header);
     await fixture.whenStable();
-    expect(fixture.nativeElement.textContent).toContain('Entrar');
+    const text = fixture.nativeElement.textContent as string;
+    expect(text).toContain('Curadoria');
+    expect(text).not.toContain('Sair');
   });
 
   it('greets the person by first name and offers Sair', async () => {
@@ -27,7 +29,7 @@ describe('Header', () => {
     api.expectOne('/api/auth/login').flush({
       accessToken: 't',
       expiresAt: '2026-12-19T12:15:00Z',
-      user: { id: '1', name: 'Ana Souza', email: 'ana@example.com', pendingTermsVersion: null },
+      user: { id: '1', name: 'Ana Souza', email: 'ana@example.com', role: 'curator' },
     });
     await login;
 
@@ -36,6 +38,5 @@ describe('Header', () => {
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('Olá, Ana');
     expect(text).toContain('Sair');
-    expect(text).not.toContain('Entrar');
   });
 });

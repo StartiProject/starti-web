@@ -1,10 +1,12 @@
 /** Contratos de /api/auth e /api/me (UserResponse e AuthResponse na API). */
+export type UserRole = 'member' | 'curator';
+
 export interface User {
   id: string;
   name: string;
   email: string;
-  /** Versão dos termos que a pessoa ainda precisa aceitar; `null` quando está em dia. */
-  pendingTermsVersion: string | null;
+  /** Perfil da conta (ADR 0016). Só `curator` entra no CMS. */
+  role: UserRole;
 }
 
 export interface AuthResponse {
@@ -13,18 +15,7 @@ export interface AuthResponse {
   user: User;
 }
 
-export interface RegisterRequest {
-  name: string;
-  email: string;
-  password: string;
-  isAdult: boolean;
-  acceptedTermsVersion: string;
-}
-
 export interface LoginRequest {
   email: string;
   password: string;
 }
-
-/** Versão dos termos exibida em /termos. Precisa ser igual a `Terms:CurrentVersion` da API. */
-export const TERMS_VERSION = '2027-01';

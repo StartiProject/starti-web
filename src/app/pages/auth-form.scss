@@ -53,13 +53,6 @@ button[type='submit'] {
   font-size: 0.875rem;
 }
 
-.switch {
-  margin: var(--space-6) 0 0;
-  text-align: center;
-  color: var(--color-text-muted);
-
-  a {
-    color: var(--color-primary);
-    font-weight: 700;
-  }
+.notice {
+  margin: 0 0 var(--space-4);
 }

@@ -10,7 +10,7 @@ import { AuthService } from './auth.service';
 const session = (token: string): AuthResponse => ({
   accessToken: token,
   expiresAt: '2026-12-19T12:15:00Z',
-  user: { id: '1', name: 'Ana Souza', email: 'ana@example.com', pendingTermsVersion: null },
+  user: { id: '1', name: 'Ana Souza', email: 'ana@example.com', role: 'curator' },
 });
 
 describe('authInterceptor', () => {
@@ -45,6 +45,26 @@ describe('authInterceptor', () => {
     const call = firstValueFrom(http.get('/api/me'));
     const req = api.expectOne('/api/me');
     expect(req.request.headers.get('Authorization')).toBe('Bearer token-1');
+    req.flush({});
+    await call;
+  });
+
+  it('sends the same token to the content service under /cms-api', async () => {
+    await logIn('token-1');
+
+    const call = firstValueFrom(http.get('/cms-api/api/rascunhos'));
+    const req = api.expectOne('/cms-api/api/rascunhos');
+    expect(req.request.headers.get('Authorization')).toBe('Bearer token-1');
+    req.flush({});
+    await call;
+  });
+
+  it('does not send the token to other hosts', async () => {
+    await logIn('token-1');
+
+    const call = firstValueFrom(http.get('https://example.com/api/x'));
+    const req = api.expectOne('https://example.com/api/x');
+    expect(req.request.headers.has('Authorization')).toBe(false);
     req.flush({});
     await call;
   });
