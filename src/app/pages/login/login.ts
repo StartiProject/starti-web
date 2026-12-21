@@ -1,16 +1,16 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { AuthService, safeReturnUrl } from '../../core/auth/auth.service';
 import { readProblem } from '../../core/http/problem';
 import { firstError } from '../form-errors';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, MatFormFieldModule, MatInputModule, MatButtonModule],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule],
   templateUrl: './login.html',
   styleUrl: '../auth-form.scss',
 })
@@ -20,6 +20,15 @@ export class Login {
 
   /** Para onde voltar depois de entrar (query string `?voltar=`). */
   readonly voltar = input<string>();
+
+  /** `?motivo=sem-acesso`: o curatorGuard encerrou a sessão de uma conta que não é da curadoria. */
+  readonly motivo = input<string>();
+
+  protected readonly notice = computed(() =>
+    this.motivo() === 'sem-acesso'
+      ? 'Esta conta não tem acesso à curadoria. Entre com uma conta de curadoria.'
+      : null,
+  );
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     email: ['', [Validators.required, Validators.email]],

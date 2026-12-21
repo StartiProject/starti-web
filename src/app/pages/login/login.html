@@ -1,6 +1,10 @@
 <section class="auth-card">
   <h1>Entrar</h1>
-  <p class="subtitle">Continue de onde parou.</p>
+  <p class="subtitle">Área da curadoria do StartTI.</p>
+
+  @if (notice(); as message) {
+    <p class="form-error" role="alert">{{ message }}</p>
+  }
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <mat-form-field appearance="outline">
@@ -27,6 +31,4 @@
       {{ submitting() ? 'Entrando…' : 'Entrar' }}
     </button>
   </form>
-
-  <p class="switch">Ainda não tem conta? <a routerLink="/cadastro">Criar conta</a></p>
 </section>

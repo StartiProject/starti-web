@@ -1,0 +1,32 @@
+<section>
+  <h1>Fila de revisão</h1>
+  <p class="subtitle">
+    Rascunhos gerados pela IA esperando a sua aprovação antes de chegar às pessoas.
+  </p>
+
+  @if (page.isLoading()) {
+    <p aria-live="polite">Carregando a fila…</p>
+  } @else if (page.error()) {
+    <div class="notice" role="alert">
+      <p>Não foi possível carregar a fila agora.</p>
+      <button mat-stroked-button type="button" (click)="reload()">Tentar de novo</button>
+    </div>
+  } @else if (page.value(); as result) {
+    @if (result.itens.length === 0) {
+      <p class="empty">Nenhum rascunho esperando revisão.</p>
+    } @else {
+      <p class="total">{{ result.total }} {{ result.total === 1 ? 'rascunho' : 'rascunhos' }}</p>
+      <ul class="drafts">
+        @for (draft of result.itens; track draft.id) {
+          <li class="draft">
+            <span class="type">{{ draft.tipo }}</span>
+            <h2>{{ draft.titulo }}</h2>
+            <span class="meta">
+              {{ draft.status }} · criado em {{ draft.criado_em | date: 'dd/MM/yyyy HH:mm' }}
+            </span>
+          </li>
+        }
+      </ul>
+    }
+  }
+</section>

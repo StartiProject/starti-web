@@ -23,12 +23,13 @@ describe('AuthService', () => {
     api.expectOne('/api/auth/login').flush({
       accessToken: 't',
       expiresAt: '2026-12-19T12:15:00Z',
-      user: { id: '1', name: 'Ana Souza', email: 'ana@example.com', pendingTermsVersion: null },
+      user: { id: '1', name: 'Ana Souza', email: 'ana@example.com', role: 'curator' },
     });
     await login;
 
     expect(auth.isAuthenticated()).toBe(true);
     expect(auth.firstName()).toBe('Ana');
+    expect(auth.isCurator()).toBe(true);
     expect(auth.accessToken()).toBe('t');
 
     const logout = firstValueFrom(auth.logout(), { defaultValue: undefined });
@@ -48,10 +49,10 @@ describe('AuthService', () => {
   });
 
   it('accepts only internal return URLs', () => {
-    expect(safeReturnUrl('/inicio?x=1')).toBe('/inicio?x=1');
-    expect(safeReturnUrl('//evil.example')).toBe('/inicio');
-    expect(safeReturnUrl('https://evil.example')).toBe('/inicio');
-    expect(safeReturnUrl('/\\evil.example')).toBe('/inicio');
-    expect(safeReturnUrl(undefined)).toBe('/inicio');
+    expect(safeReturnUrl('/fila?x=1')).toBe('/fila?x=1');
+    expect(safeReturnUrl('//evil.example')).toBe('/fila');
+    expect(safeReturnUrl('https://evil.example')).toBe('/fila');
+    expect(safeReturnUrl('/\\evil.example')).toBe('/fila');
+    expect(safeReturnUrl(undefined)).toBe('/fila');
   });
 });
